@@ -2,7 +2,7 @@
 <mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
     <import doc:name="Import" doc:id="538e05c2-a66b-4e7f-851d-e49cbf6d8642" file="mule-common-error-handler.xml" />
 	<flow name="process-api-main">
-        <http:listener path="/api/*" config-ref="HTTP_Listener_config">
+        <http:listener path="${http.listener.path}/*" config-ref="HTTP_Listener_config">
             <http:response statusCode="#[vars.httpStatus default 200]">
                 <http:headers><![CDATA[#[vars.outboundHeaders default {}]]]></http:headers>
             </http:response>
@@ -12,6 +12,7 @@
             </http:error-response>
         </http:listener>
         <apikit:router config-ref="process-api-config"/>
+		<error-handler ref="global-error-handler" />
     </flow>
     <flow name="process-api-console">
         <http:listener path="/console/*" config-ref="HTTP_Listener_config">
@@ -24,6 +25,7 @@
             </http:error-response>
         </http:listener>
         <apikit:console config-ref="process-api-config"/>
+		<error-handler ref="global-error-handler" />
     </flow>
     <flow name="get:\find-documents:process-api-config">
 		<flow-ref doc:name="findDocumentsSubFlow" doc:id="247e2143-7d7d-4e45-b3a7-b6005482f09b" name="findDocumentsSubFlow"/>
