@@ -1,0 +1,37 @@
+#%RAML 1.0
+title: db-system-api
+version: v1
+
+uses:
+  restaurants-documents: datatypes/restaurants-documents.raml
+
+/find-documents:
+  get:
+    queryParameters:
+      collection:
+        type: string
+        required: true
+        displayName: Collection
+        description: The collection name
+        example: "restaurants"
+      fields?:
+        type: string
+        displayName: Fields
+        description: The comma-separated list of fields to return from each document
+        example: "borough,name"
+      cuisine?:
+        type: string
+        displayName: Cuisine
+        description: The restaurant's cuisine'
+        example: "American"
+      limit?:
+        type: number
+        displayName: Limit
+        description: The limit of fetched records
+        example: 100
+    responses:
+      200:
+        body:
+          application/json:
+            type: restaurants-documents.Response
+            example: !include examples/restaurants-documents-response.json

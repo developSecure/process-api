@@ -1,0 +1,20 @@
+{
+	"restaurants": [
+	  {
+	    "id": "5eb3d668b31de5d588f4292a",
+	    "address": {
+	      "building": "2780",
+	      "coordinates": [
+	        -73.98241999999999,
+	        40.579505
+	      ],
+	      "street": "Stillwell Avenue",
+	      "zipCode": "11224"
+	    },
+	    "borough": "Brooklyn",
+	    "cuisine": "American",
+	    "name": "Riviera Caterer",
+	    "restaurantId": "40356018"
+	  }
+  ]
+}

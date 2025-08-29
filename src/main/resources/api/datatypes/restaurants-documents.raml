@@ -1,0 +1,65 @@
+#%RAML 1.0 Library
+
+types:
+  Response:
+    properties:
+      restaurants:
+        type: array
+        required: true
+        items: Restaurant-Document
+        displayName: Restaurants
+        description: The list of requested restaurants
+        
+  Restaurant-Document:
+    properties:
+      id:
+        type: string
+        required: true
+        displayName: Id
+        description: The document id
+        example: "5eb3d668b31de5d588f4292a"
+      address:
+        type: Address
+        displayName: Address
+        description: THe restaurant's address
+      borough:
+        type: string
+        displayName: Borough
+        description: The borough
+        example: "Brooklyn"
+      cuisine:
+        type: string
+        displayName: Cuisine
+        description: The restaurant's cuisine
+        example: "Delicatessen"
+      name:
+        type: string
+        displayName: Name
+        description: The restaurant's name
+        example: "Nordic Delicacies"
+      restaurantId:
+        type: string
+        displayName: Restaurant Id
+        description: The restaurant's id
+        example: "40361390"
+        
+  Address:
+    properties:
+      building:
+        type: string
+        displayName: Building
+        description: The building number
+        example: "2780"
+      street:
+        type: string
+        displayName: Street
+        description: The name of the street
+        example: "3 Avenue"
+      zipCode:
+        type: string
+        displayName: Zip Code
+        description: The zip code
+        example: "11209"
+            
+   
+        
